@@ -14,6 +14,8 @@ A personal operating system I designed and run with AI, built since October 2026
 | Mistakes recorded, with what now prevents each | 34 (17 caught by me, 17 by INEOS) |
 | Research findings written up | 41 |
 
+*Figures as of 20 December 2026.*
+
 ---
 
 ## 1. Why I built it
@@ -40,16 +42,24 @@ This is the part I'd most want someone to look at. Most AI demos show what a sys
 - **It doesn't agree to please.** Where a plan of mine is in question, it judges it first as if it were someone else's, from the evidence, then weighs it against what I want. If it thinks I'm wrong, it says so once, with why, and leaves the call to me.
 - **A mistakes ledger.** Every miss, whoever caught it, becomes an entry: what happened, why, and the strongest prevention that fits, ranked code, then hook, then test, then checklist, then note. A script refuses new entries while an old fix is overdue. See [`tools/mistakes_ledger.py`](tools/mistakes_ledger.py) and [`examples/mistake.md`](examples/mistake.md).
 - **A cost record.** What each session costs is logged every morning, so background work has to earn its keep.
+- **Tests on every change.** Every pull request runs the test suite, 147 tests at the last count. One of them fails if any version built for someone else is missing a rule from the floor.
 
-## 4. What went wrong, and what changed
+## 4. Where it stays out
+
+Most of the rules are about what it shouldn't do.
+
+- **Contact is mine.** It finds people and drafts. I get in touch and press send. It asks before money, publishing or anything new it needs access to.
+- **Some things I learn myself.** When something is worth knowing properly, it says so and teaches it rather than doing it for me.
+- **Not everything needs fixing.** Patience and time are answers too.
+- **More use isn't success.** Heavy or late-night use is a reason for it to send me outside. It can tell me to stop, rest or drop a project.
+- **An old no isn't a no for ever,** and it isn't raised again unless something has changed.
+
+## 5. What went wrong, and what changed
 
 - **A night session that did nothing.** On its first night, the overnight research task started in a fresh session that had no access to the repository, so it did no work. Fix: it moved into a dedicated session with the repository attached, checked to read and write before it was trusted with the night.
 - **A test that passed on a broken file.** A merge left two copies of the floor's rules in one file; the test only checked the words were present, so it stayed green. Fix: the test now fails unless the heading appears exactly once, and I confirmed it fails on the old file.
+- **A job search that could only find jobs I'd already had.** The morning briefing searched job boards for the kinds of work I'd done before. Over 41 briefings it turned up 5 roles, all in fields I'd already worked in. Asked by direction instead (environmental field systems, product implementation, sports tech), a list of 56 organisations checked at their own job boards turned up 14 open roles that fitted, and showed about a third of the list was out of date. Fix: a watchlist of organisations by direction, read straight from their job boards (`tools/job_boards.py`), with each outcome kept and dated so a no from one season gets looked at again.
 - **Telling instead of showing.** It once put my own explanation of a project onto my CV, word for word. Fix: what I explain to INEOS about purpose or strategy guides the work but never becomes outward wording, and lines that claim things about me are cut so the evidence can speak.
-
-## 5. What it shows
-
-That I can take a messy, human process, turn it into a working system with AI, set rules that keep it honest, and keep improving it from what goes wrong.
 
 ---
 
